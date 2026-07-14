@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source Evaluation: the CARP framework | Pathway Intensive English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ju-purple:#961B81;
+    --ju-purple-soft:#F5E8F2;
+    --ju-purple-line:#E3C6DC;
+    --ink:#333333;
+    --ink-soft:#6B6570;
+    --rule:#E4E1E6;
+    --paper:#FFFFFF;
+    --wash:#FAF8FA;
+    --confirm:#1F7A5C;
+    --confirm-soft:#E8F3EF;
+    --warn:#A8442A;
+    --warn-soft:#FBEDE9;
+    --display:"Playfair Display", Georgia, serif;
+    --body:"Source Serif 4", Georgia, serif;
+    --ui:"DM Sans", Arial, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px 96px;}
+
+  header{border-bottom:3px solid var(--ju-purple);padding:56px 0 28px;margin-bottom:20px;}
+  .eyebrow{font-family:var(--ui);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ju-purple);font-weight:700;margin:0 0 14px;}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,5vw,50px);line-height:1.1;margin:0 0 16px;}
+  .standfirst{font-size:19px;color:var(--ink-soft);max-width:62ch;margin:0;}
+
+  nav.toc{font-family:var(--ui);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 22px;padding:18px 0 0;margin-bottom:42px;border-bottom:1px solid var(--rule);padding-bottom:18px;}
+  nav.toc a{color:var(--ju-purple);text-decoration:none;border-bottom:1px solid transparent;}
+  nav.toc a:hover{border-bottom-color:var(--ju-purple);}
+
+  section{margin-bottom:56px;scroll-margin-top:20px;}
+  h2{font-family:var(--display);font-weight:500;font-size:29px;margin:0 0 6px;line-height:1.2;}
+  .sub{font-family:var(--ui);font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ju-purple);font-weight:700;margin:0 0 16px;}
+  p{max-width:68ch;}
+  .lede{color:var(--ink-soft);max-width:66ch;}
+
+  /* CARP cards */
+  .carp{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px;}
+  .card{border:1px solid var(--rule);border-top:3px solid var(--ju-purple);border-radius:4px;padding:22px 24px;background:var(--paper);}
+  .card .letter{font-family:var(--display);font-size:40px;font-weight:700;color:var(--ju-purple);line-height:1;float:left;margin:0 12px 0 0;}
+  .card h3{font-family:var(--ui);font-size:18px;font-weight:700;margin:0 0 2px;}
+  .card .oneline{font-family:var(--ui);font-size:13.5px;color:var(--ink-soft);margin:0 0 14px;}
+  .card ul{margin:0;padding-left:18px;font-size:15.5px;clear:both;}
+  .card li{margin-bottom:8px;}
+  .flag{
+    font-family:var(--ui);font-size:13.5px;background:var(--warn-soft);border-left:3px solid var(--warn);
+    padding:10px 12px;margin-top:14px;color:var(--ink);
+  }
+  .flag strong{color:var(--warn);}
+
+  /* Worked example */
+  .example{border:1px solid var(--ju-purple-line);border-radius:4px;background:var(--wash);padding:26px;}
+  .example h3{font-family:var(--ui);font-size:16px;font-weight:700;margin:0 0 4px;}
+  .src{font-family:var(--ui);font-size:14.5px;color:var(--ink-soft);border-left:3px solid var(--ju-purple-line);padding-left:14px;margin:0 0 22px;}
+  .verdict-row{display:grid;grid-template-columns:78px 1fr;gap:16px;padding:13px 0;border-top:1px solid var(--rule);align-items:start;}
+  .verdict-row:first-of-type{border-top:none;}
+  .vlabel{font-family:var(--ui);font-weight:700;font-size:13px;color:var(--ju-purple);letter-spacing:0.05em;text-transform:uppercase;padding-top:3px;}
+  .vtext{font-size:16px;}
+  .verdict-final{margin-top:20px;padding:16px 18px;background:var(--confirm-soft);border-left:4px solid var(--confirm);font-family:var(--ui);font-size:15.5px;}
+
+  /* Perspective */
+  .persp{border-left:4px solid var(--ju-purple);background:var(--ju-purple-soft);padding:20px 24px;}
+  .persp ul{margin:12px 0 0;padding-left:18px;}
+  .persp li{margin-bottom:8px;}
+
+  /* Self-check */
+  .check{border:1px solid var(--rule);border-radius:4px;padding:20px 22px;margin-bottom:12px;}
+  .qtext{font-size:16.5px;margin:0 0 14px;}
+  .opts{display:flex;gap:10px;flex-wrap:wrap;}
+  .opts button{
+    font-family:var(--ui);font-size:14.5px;padding:9px 18px;border-radius:3px;cursor:pointer;
+    border:1px solid var(--ju-purple);background:transparent;color:var(--ju-purple);transition:all .15s ease;
+  }
+  .opts button:hover{background:var(--ju-purple-soft);}
+  .opts button.correct{background:var(--confirm);border-color:var(--confirm);color:#fff;}
+  .opts button.wrong{background:var(--warn);border-color:var(--warn);color:#fff;}
+  .opts button:disabled{cursor:default;opacity:1;}
+  .opts button.dim{opacity:.35;}
+  .feedback{font-family:var(--ui);font-size:14.5px;margin-top:14px;padding:12px 14px;border-radius:3px;display:none;}
+  .feedback.show{display:block;}
+  .feedback.ok{background:var(--confirm-soft);border-left:3px solid var(--confirm);}
+  .feedback.no{background:var(--warn-soft);border-left:3px solid var(--warn);}
+
+  .callout{border:1px solid var(--rule);border-left:4px solid var(--ju-purple);padding:18px 22px;background:var(--wash);font-family:var(--ui);font-size:15.5px;}
+
+  footer{border-top:1px solid var(--rule);margin-top:64px;padding-top:20px;font-family:var(--ui);font-size:12.5px;color:var(--ink-soft);}
+
+  @media (max-width:760px){ .carp{grid-template-columns:1fr;} .verdict-row{grid-template-columns:1fr;gap:4px;} .wrap{padding:0 18px 64px;} }
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important;} html{scroll-behavior:auto;} }
+  @media print{ .opts,nav.toc{display:none;} body{font-size:12pt;} .card,.example{break-inside:avoid;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Pathway Intensive English &nbsp;|&nbsp; PIEG13 &nbsp;|&nbsp; Week 1</p>
+  <h1>Is this source any good?</h1>
+  <p class="standfirst">Every source you use makes a claim about the world, and a claim about itself: that it deserves to be believed. Your job is to test the second claim before you rely on the first.</p>
+</header>
+
+<nav class="toc">
+  <a href="#why">Why this matters</a>
+  <a href="#carp">The CARP framework</a>
+  <a href="#example">A worked example</a>
+  <a href="#perspective">Whose view is this?</a>
+  <a href="#ai">AI-generated content</a>
+  <a href="#check">Check yourself</a>
+</nav>
+
+<section id="why">
+  <p class="sub">Start here</p>
+  <h2>Why this matters, concretely</h2>
+  <p>A weak source does not simply add nothing to your essay. It actively damages it, because your reader now has to ask what else you failed to check. In your Analytical Essay you will use five sources. If one of them will not survive a hard look, the other four are read with suspicion.</p>
+  <p class="lede">Source evaluation is not a box to tick before you start writing. It is a judgement you have to be able to defend in words, which is why it is assessed.</p>
+</section>
+
+<section id="carp">
+  <p class="sub">The framework</p>
+  <h2>CARP</h2>
+  <p>Four questions. Ask all four, every time, in any order. They are quick once you have done them ten times.</p>
+
+  <div class="carp">
+    <div class="card">
+      <span class="letter">C</span>
+      <h3>Currency</h3>
+      <p class="oneline">When was this made, and does the age matter here?</p>
+      <ul>
+        <li>When was it published? Has it been revised since?</li>
+        <li>Has the field moved on? A source from 2009 on social media use is ancient. A source from 2009 on the structure of the eye is fine.</li>
+        <li>Are its own sources old? A recent article built entirely on 1990s evidence is not a recent source.</li>
+      </ul>
+      <div class="flag"><strong>Careful:</strong> new does not mean good. Recency is a question, not a virtue.</div>
+    </div>
+
+    <div class="card">
+      <span class="letter">A</span>
+      <h3>Authority</h3>
+      <p class="oneline">Who is speaking, and why should we listen to them?</p>
+      <ul>
+        <li>Who wrote it? What is their expertise, and is it expertise in <em>this</em> subject?</li>
+        <li>Who published it? A peer-reviewed journal, a university, a newspaper, a company, an individual with a website?</li>
+        <li>Who paid for it? Funding does not automatically corrupt a study, but it is always relevant.</li>
+        <li>Do other researchers cite it?</li>
+      </ul>
+      <div class="flag"><strong>Careful:</strong> a famous name outside their field is not an authority. A Nobel physicist on nutrition is a member of the public.</div>
+    </div>
+
+    <div class="card">
+      <span class="letter">R</span>
+      <h3>Relevance</h3>
+      <p class="oneline">Does this answer the question I am actually asking?</p>
+      <ul>
+        <li>Does it address your question, or a neighbouring question that merely sounds similar?</li>
+        <li>Is it the right depth? Too general and it says nothing usable. Too specialised and you cannot responsibly summarise it.</li>
+        <li>Is it the original study, or somebody reporting on the original study? Go to the original where you can.</li>
+        <li>Does the population studied resemble the one you are writing about?</li>
+      </ul>
+      <div class="flag"><strong>Careful:</strong> this is the criterion students skip. A perfect source on the wrong question is a useless source.</div>
+    </div>
+
+    <div class="card">
+      <span class="letter">P</span>
+      <h3>Purpose</h3>
+      <p class="oneline">Why was this written, and what does it want from me?</p>
+      <ul>
+        <li>Is it there to inform, to explain, to persuade, to sell, to campaign, to entertain?</li>
+        <li>Does it acknowledge views that disagree with it, or pretend they do not exist?</li>
+        <li>Are the claims supported by evidence, or asserted with confidence?</li>
+        <li>Is the language neutral, or is it working on you?</li>
+      </ul>
+      <div class="flag"><strong>Careful:</strong> having a purpose is not a fault. Every text has one. The fault is a purpose the text hides.</div>
+    </div>
+  </div>
+</section>
+
+<section id="example">
+  <p class="sub">In practice</p>
+  <h2>A worked example</h2>
+  <p>Imagine you are writing about whether sleep affects student performance, and you find this.</p>
+
+  <div class="example">
+    <p class="src"><strong>"Why Students Who Sleep More Get Better Grades"</strong><br>
+    Published on the blog of a company that sells a sleep-tracking app. No author named. Undated, but references a study from 2011. Reports that students who sleep eight hours score twenty per cent higher.</p>
+
+    <div class="verdict-row">
+      <div class="vlabel">Currency</div>
+      <div class="vtext">No publication date, which is itself a finding. The evidence it leans on is from 2011. Sleep research has moved considerably since. <strong>Weak.</strong></div>
+    </div>
+    <div class="verdict-row">
+      <div class="vlabel">Authority</div>
+      <div class="vtext">No named author, so no expertise to assess. The publisher sells sleep products, so the publisher is an interested party. <strong>Weak.</strong></div>
+    </div>
+    <div class="verdict-row">
+      <div class="vlabel">Relevance</div>
+      <div class="vtext">On topic, and the twenty per cent figure is exactly the kind of number an essay wants. This is the trap. It is relevant, which is why it is tempting. <strong>Strong.</strong></div>
+    </div>
+    <div class="verdict-row">
+      <div class="vlabel">Purpose</div>
+      <div class="vtext">The text exists to make sleep tracking feel necessary. It reports one striking figure and no contrary evidence. <strong>Weak.</strong></div>
+    </div>
+
+    <div class="verdict-final">
+      <strong>Verdict:</strong> do not cite it. But do not throw it away either. It names a 2011 study. Go and find that study, evaluate <em>it</em> with CARP, and cite that instead. A bad source is often a signpost to a good one.
+    </div>
+  </div>
+
+  <p class="lede" style="margin-top:22px;">Notice what happened: three weak, one strong, and the one strong was the one that made it attractive. Sources are rarely all bad. They are usually plausible in exactly the place you were hoping they would be.</p>
+</section>
+
+<section id="perspective">
+  <p class="sub">Beyond CARP</p>
+  <h2>Whose view is this?</h2>
+  <p>CARP tests whether a source is credible. It does not tell you whose world the source was written from. That is a separate question, and on this course it is assessed separately.</p>
+
+  <div class="persp">
+    <strong style="font-family:var(--ui);font-size:15.5px;">Ask of every source:</strong>
+    <ul>
+      <li><strong>Who is assumed to be the reader?</strong> A text written for policymakers argues differently from one written for teachers.</li>
+      <li><strong>What does it take for granted?</strong> Every text rests on things it does not argue for, because it assumes you already agree.</li>
+      <li><strong>Who is studied, and who is not?</strong> A finding from undergraduates at one American university is not a finding about students.</li>
+      <li><strong>Whose voice is missing?</strong> Ask who would have described this situation differently, and whether they were asked.</li>
+    </ul>
+  </div>
+
+  <p style="margin-top:22px;">A source can be entirely credible and still be partial. Those are not the same failing, and a strong essay does not confuse them. You can cite a source, trust its evidence, and still say what it does not see.</p>
+</section>
+
+<section id="ai">
+  <p class="sub">A special case</p>
+  <h2>AI-generated content</h2>
+  <p>An AI system produces text that has the surface features of authority: confident, fluent, well-organised, plausible. It has none of the underlying features. It has no expertise, no accountability, and no source unless it names one.</p>
+  <p>Run CARP on AI output and it fails at Authority immediately, because there is no author who can be held responsible for the claim. That is not a technicality. It is the whole point of citation.</p>
+  <div class="callout">
+    <strong>The practical rule.</strong> AI output is never a source. It can be a starting point that suggests where to look, exactly like the sleep-app blog post above. If an AI names a study, find the study, read it, evaluate it, and cite it. If you cannot find the study, assume it does not exist, because sometimes it does not.
+    <br><br>
+    Where AI use is permitted on this course, it is permitted with disclosure, and the rules differ between examinations. Read the rules for the specific assignment. They are not the same everywhere, and that is deliberate.
+  </div>
+</section>
+
+<section id="check">
+  <p class="sub">Test yourself</p>
+  <h2>Check yourself</h2>
+  <p class="lede">Five judgements. Choose, then read why.</p>
+  <div id="quiz"></div>
+</section>
+
+<footer>
+  Pathway Intensive English, PIEG13 &nbsp;|&nbsp; Source Evaluation, the CARP framework &nbsp;|&nbsp; Valid from VT26
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var QUESTIONS = [
+    {
+      q: "A study on student procrastination, published in 2020 in a peer-reviewed journal, funded by a company that sells study-planning software. Can you use it?",
+      opts: ["Yes, with care", "No, the funding disqualifies it"],
+      correct: 0,
+      why: "Yes, with care. Funding is a reason to read the method closely, not a reason to discard the source. Peer review and a named method are real evidence of quality. What you must not do is stay silent about the funding. Name it, and let your reader weigh it."
+    },
+    {
+      q: "A 1998 paper on how memory consolidates during sleep, still cited by researchers today. Too old?",
+      opts: ["Yes, it fails Currency", "No, currency depends on the field"],
+      correct: 1,
+      why: "No. Currency is a question, not a rule. If the underlying science has not been overturned and the paper is still cited, age is not a defect. Continued citation by others is itself evidence of authority."
+    },
+    {
+      q: "A newspaper article that reports the findings of a study you cannot access. The reporting looks accurate. Cite the newspaper?",
+      opts: ["Yes, it is a reputable paper", "No, find the study or leave it out"],
+      correct: 1,
+      why: "No. This is a Relevance failure disguised as an Authority question. The newspaper is reporting on someone else's work, and you cannot check what was lost in the retelling. If you cannot reach the original, you cannot responsibly use the claim."
+    },
+    {
+      q: "An article that argues strongly for one position, with evidence, and openly says it disagrees with the mainstream view. Too biased?",
+      opts: ["Yes, it fails Purpose", "No, an argued position is not a defect"],
+      correct: 1,
+      why: "No. A text that argues openly, gives its evidence, and names the view it opposes is behaving well. What fails Purpose is a text that argues while pretending to describe. Openness about a position makes a source easier to use, not harder."
+    },
+    {
+      q: "You ask an AI for sources on learning styles. It gives you three articles with authors, journals and years. Cite them?",
+      opts: ["Yes, they have full details", "No, verify each one exists first"],
+      correct: 1,
+      why: "No. Full-looking details are exactly what a language model is good at producing, whether or not the article exists. Find each one in the library. If you cannot find it, do not cite it. A reference to a paper that does not exist is the single easiest way to lose a marker's trust entirely."
+    }
+  ];
+
+  var host = document.getElementById("quiz");
+  QUESTIONS.forEach(function(item, i){
+    var box = document.createElement("div");
+    box.className = "check";
+
+    var q = document.createElement("p");
+    q.className = "qtext";
+    q.innerHTML = "<strong>" + (i+1) + ".</strong> " + item.q;
+    box.appendChild(q);
+
+    var opts = document.createElement("div");
+    opts.className = "opts";
+
+    var fb = document.createElement("div");
+    fb.className = "feedback";
+
+    item.opts.forEach(function(label, idx){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      b.addEventListener("click", function(){
+        var all = opts.querySelectorAll("button");
+        for (var k = 0; k < all.length; k++){ all[k].disabled = true; all[k].classList.add("dim"); }
+        b.classList.remove("dim");
+        var right = (idx === item.correct);
+        b.classList.add(right ? "correct" : "wrong");
+        if (!right) {
+          all[item.correct].classList.remove("dim");
+          all[item.correct].classList.add("correct");
+        }
+        fb.className = "feedback show " + (right ? "ok" : "no");
+        fb.textContent = item.why;
+      });
+      opts.appendChild(b);
+    });
+
+    box.appendChild(opts);
+    box.appendChild(fb);
+    host.appendChild(box);
+  });
+})();
+</script>
+</body>
+</html>
